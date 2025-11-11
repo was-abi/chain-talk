@@ -1,0 +1,10 @@
+langchain-google-genai
+streamlit
+langchain
+python-dotenv
+langchain-core
+langchain-openai
+langserve
+fastapi
+uvicorn
+sse_starlette

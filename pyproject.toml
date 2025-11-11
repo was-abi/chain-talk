@@ -1,0 +1,18 @@
+[project]
+name = "langchain-chatbot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.121.1",
+    "langchain>=1.0.5",
+    "langchain-core>=1.0.4",
+    "langchain-google-genai>=3.0.2",
+    "langchain-openai>=1.0.2",
+    "langserve>=0.3.3",
+    "python-dotenv>=1.2.1",
+    "sse-starlette>=3.0.3",
+    "streamlit>=1.51.0",
+    "uvicorn>=0.38.0",
+]
