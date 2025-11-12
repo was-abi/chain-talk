@@ -1,26 +1,23 @@
-# LangChain Chatbot Application
+# LangChain Chatbot Application: StoryCraft & Sage Spark
 
-A versatile chatbot application built with LangChain, featuring multiple Large Language Model (LLM) integrations, including Google's Gemini and models accessible via OpenRouter. The application provides various interfaces for generating essays, poems, and engaging in general conversation.
+A versatile and engaging chatbot application built with LangChain, featuring multiple Large Language Model (LLM) integrations, including Google's Gemini and models accessible via OpenRouter. The application provides various interfaces for generating essays, crafting creative plot twists, and receiving personal advice from an oracle.
 
 ## Project Overview
 
-This project demonstrates the power of LangChain in creating applications that can interact with different LLM providers through a unified interface. It consists of a FastAPI backend serving LangChain chains and a Streamlit frontend for user interaction, along with a direct Streamlit chatbot application.
+This project demonstrates the power of LangChain in creating applications that can interact with different LLM providers through a unified interface. It consists of a FastAPI backend serving LangChain chains and a Streamlit frontend for user interaction, titled "StoryCraft & Sage Spark".
 
 ## Key Features & Functionality
 
 - **API Server (`api/app.py`)**:
     - FastAPI-based backend serving LangChain chains.
-    - Exposes two primary endpoints:
+    - Exposes three primary endpoints:
         - `/gemini-essay`: Utilizes Google's Gemini 2.5 Flash model to generate concise essays (approximately 100 words) on user-provided topics.
-        - `/openrouter-poem`: Employs a Minimax model (minimax-m2:free) via OpenRouter to create poems (approximately 100 words) based on user input.
+        - `/plot-twist`: Employs a Minimax model (minimax-m2:free) via OpenRouter to generate creative and surprising plot twists for story setups.
+        - `/advice-oracle`: Introduces a "Zoltar's Oracle" feature that provides quirky, personalized advice and a 'Lucky Word' for the day, using a Minimax model via OpenRouter.
 - **Streamlit Frontend (`api/client.py`)**:
-    - Provides a user-friendly web interface.
-    - Allows users to input distinct topics for essay and poem generation.
-    - Displays the generated content from the respective API endpoints.
-- **Direct Streamlit Chatbot (`chatbot/openrouter_app.py`)**:
-    - A standalone Streamlit application offering a more general-purpose chatbot experience.
-    - Leverages a Minimax model via OpenRouter for conversational AI.
-    - Incorporates a system prompt to guide the AI to be a helpful assistant.
+    - Provides a user-friendly web interface under the title "StoryCraft & Sage Spark".
+    - Allows users to input distinct topics for essay generation, story setups for plot twists, and situations for the oracle's advice.
+    - Displays the generated content from the respective API endpoints with clear section headers.
 - **Simple Entry Point (`main.py`)**:
     - A basic Python script that serves as a simple entry point, printing a "Hello from langchain-chatbot!" message.
 
@@ -100,11 +97,12 @@ This component runs the FastAPI backend with LangServe.
     -   API server: `http://localhost:8000`
     -   API documentation (Swagger UI): `http://localhost:8000/docs`
     -   LangServe playground for `/gemini-essay`: `http://localhost:8000/gemini-essay/playground`
-    -   LangServe playground for `/openrouter-poem`: `http://localhost:8000/openrouter-poem/playground`
+    -   LangServe playground for `/plot-twist`: `http://localhost:8000/plot-twist/playground`
+    -   LangServe playground for `/advice-oracle`: `http://localhost:8000/advice-oracle/playground`
 
 ### 2. Streamlit Frontend (Client for API)
 
-This component provides the web interface that interacts with the API server.
+This component provides the web interface that interacts with the API server, titled "StoryCraft & Sage Spark".
 
 -   **Command**:
     ```bash
@@ -113,22 +111,10 @@ This component provides the web interface that interacts with the API server.
 -   **Access**: `http://localhost:8501`
 -   **Usage**:
     -   Enter a topic in the "Enter a topic for an essay:" field and press Enter to generate an essay using Gemini.
-    -   Enter a topic in the "Enter a topic for a poem:" field and press Enter to generate a poem using OpenRouter/Minimax.
+    -   Enter a story setup in the "Enter a story setup for a plot twist:" field (e.g., "A detective is about to arrest the butler...") and press Enter to generate a plot twist using OpenRouter/Minimax.
+    -   Share your situation in the "Seek wisdom from Zoltar (share your situation):" field (e.g., "I'm feeling nervous about an important meeting...") and press Enter to receive advice from the oracle.
 
-### 3. Direct Streamlit Chatbot
-
-This is a separate Streamlit application that uses OpenRouter directly without needing the API server.
-
--   **Command**:
-    ```bash
-    streamlit run chatbot/openrouter_app.py
-    ```
--   **Access**: `http://localhost:8501` (if the other Streamlit app is running, you might need to stop it first or specify a different port using `--server.port 8502` in the command).
--   **Usage**:
-    -   Enter any question or topic you want to discuss in the "Search the topic you want" input field.
-    -   The chatbot will respond using the Minimax model via OpenRouter.
-
-### 4. Simple Main Script
+### 3. Simple Main Script
 
 This is a basic script to test the Python environment.
 
@@ -149,16 +135,15 @@ Langchain_Chatbot/
 ├── pyproject.toml       # Project metadata and dependencies (for uv/pip)
 ├── README.md            # This file
 ├── requirements.txt     # List of Python dependencies (alternative to pyproject.toml)
+├── task.md              # Step-by-step guide for modifying chatbot features
 ├── uv.lock              # Lock file for uv (ensures reproducible installs)
-├── api/                 # Backend API server directory
+├── api/                 # Backend API server and frontend client directory
 │   ├── app.py           # FastAPI application with LangServe routes
 │   └── client.py        # Streamlit frontend for the API
-└── chatbot/             # Standalone chatbot applications directory
-    ├── app.py           # (Potentially another chatbot variant, see note below)
+└── chatbot/             # Standalone chatbot applications directory (less focus in current setup)
+    ├── app.py           # (Potentially another chatbot variant)
     └── openrouter_app.py # Direct Streamlit chatbot using OpenRouter
 ```
-
-**Note**: The `chatbot/app.py` file was listed in the initial file structure but its contents were not explored in detail. The primary direct chatbot application appears to be `chatbot/openrouter_app.py`.
 
 ## API Endpoints
 
@@ -183,23 +168,44 @@ Langchain_Chatbot/
     }
     ```
 
-### `/openrouter-poem`
+### `/plot-twist`
 
 -   **Method**: POST
--   **Path**: `/openrouter-poem/invoke`
+-   **Path**: `/plot-twist/invoke`
 -   **Request Body**:
     ```json
     {
       "input": {
-        "topic": "your poem topic here"
+        "topic": "your story setup here"
       }
     }
     ```
--   **Response**: JSON object containing the generated poem content.
+-   **Response**: JSON object containing the generated plot twist.
     ```json
     {
       "output": {
-        "content": "Generated poem text..."
+        "content": "Generated plot twist text..."
+      }
+    }
+    ```
+
+### `/advice-oracle`
+
+-   **Method**: POST
+-   **Path**: `/advice-oracle/invoke`
+-   **Request Body**:
+    ```json
+    {
+      "input": {
+        "topic": "your situation or query here"
+      }
+    }
+    ```
+-   **Response**: JSON object containing the oracle's advice and lucky word.
+    ```json
+    {
+      "output": {
+        "content": "Oracle's advice and lucky word..."
       }
     }
     ```
@@ -214,18 +220,13 @@ Ensure the following variables are set in your `.env` file:
 
 ## How to Use the Applications
 
-### Using the API and Streamlit Client
+### Using the API and Streamlit Client (StoryCraft & Sage Spark)
 
 1.  **Start the API Server**: Run the command for the API server (Section 2.1). Ensure it's running on `http://localhost:8000`.
 2.  **Launch the Streamlit Client**: In a separate terminal, run the command for the Streamlit frontend (Section 2.2).
 3.  **Interact with the UI**:
-    *   For essays: Type a topic (e.g., "The importance of renewable energy") in the "Enter a topic for an essay:" box and press Enter. The generated essay will appear below.
-    *   For poems: Type a topic (e.g., "Autumn leaves") in the "Enter a topic for a poem:" box and press Enter. The generated poem will appear below.
+    *   **Essays**: Type a topic (e.g., "The importance of renewable energy") in the "Enter a topic for an essay:" box and press Enter. The generated essay will appear under "Generated Essay:".
+    *   **Plot Twists**: Type a story setup (e.g., "A detective is about to arrest the butler for the murder of the wealthy lord.") in the "Enter a story setup for a plot twist:" box and press Enter. The generated plot twist will appear under "Generated Plot Twist:".
+    *   **Oracle Advice**: Share a situation (e.g., "I'm starting a new job and I'm nervous.") in the "Seek wisdom from Zoltar (share your situation):" box and press Enter. The oracle's advice will appear under "Zoltar's Oracle:".
 
-### Using the Direct Streamlit Chatbot
-
-1.  **Launch the Chatbot App**: Run the command for the direct Streamlit chatbot (Section 2.3).
-2.  **Ask Questions**: Type any question or prompt into the input field (e.g., "Explain quantum computing in simple terms" or "Write a haiku about the moon").
-3.  **Get Responses**: The chatbot will display the AI's response below your input.
-
-This README provides a comprehensive guide to understanding, setting up, and running your LangChain Chatbot application.
+This README provides a comprehensive guide to understanding, setting up, and running your updated LangChain Chatbot application, "StoryCraft & Sage Spark".
