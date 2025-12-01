@@ -1,19 +1,25 @@
 import requests
 import streamlit as st
+import os
+
+# --- CHANGE START ---
+# Get the URL from environment variable, default to localhost for local testing
+# In Docker, we will set this to "http://backend:8000"
+BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
 
 def get_openrouter_response(input_text):
     response = requests.post(
-        "http://localhost:8000/plot-twist/invoke",
+        f"{BACKEND_URL}/plot-twist/invoke",  # Use the variable
         json = {'input' : {'topic': input_text}}
     )
     return response.json()['output']['content']
 
 def get_oracle_response(input_text):
-        response = requests.post(
-            "http://localhost:8000/advice-oracle/invoke",
-            json = {'input' : {'topic': input_text}}
-        )
-        return response.json()['output']['content']
+    response = requests.post(
+        f"{BACKEND_URL}/advice-oracle/invoke", # Use the variable
+        json = {'input' : {'topic': input_text}}
+    )
+    return response.json()['output']['content']
 
 st.title("LLM Lab: Zoltars' Advice & Plot Twists")
 input_text1 = st.text_input("Enter a story setup for a plot twist:", "A chef finds a rare spice...")

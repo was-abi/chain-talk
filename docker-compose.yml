@@ -1,0 +1,28 @@
+# File: Langchain_Chatbot/docker-compose.yml
+version: '3.8'
+
+services:
+  # Service 1: The FastAPI Backend
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"  # Accessible at localhost:8000 on your machine
+    env_file:
+      - .env         # Loads your API keys (OPENROUTER_API_KEY, etc.) from your local .env file
+
+  # Service 2: The Streamlit Frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "8501:8501"  # Accessible at localhost:8501
+    env_file:
+      - .env
+    environment:
+      # This tells the python script to talk to the 'backend' service defined above
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend      # Ensures backend starts before frontend

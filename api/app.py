@@ -11,8 +11,6 @@ load_dotenv()
 
 openrouter_api_key = os.getenv("OPENROUTER_API_KEY")
 gemini_api_key = os.getenv("GEMINI_API_KEY")
-os.environ["LANGCHAIN_TRACING_V2"] = "true"
-os.environ["LANGSMITH_API_KEY"] = os.getenv("LANGSMITH_API_KEY")
 
 
 
@@ -28,7 +26,7 @@ llm_gemini = ChatGoogleGenerativeAI(
 llm_openrouter = ChatOpenAI(
     api_key=openrouter_api_key,
     base_url="https://openrouter.ai/api/v1",
-    model="minimax/minimax-m2:free",
+    model="x-ai/grok-4.1-fast:free",
 )
 
 #prompt1 = ChatPromptTemplate.from_template("Write me an essay about {topic} in 100 words.")
