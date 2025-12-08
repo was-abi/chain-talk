@@ -26,7 +26,7 @@ llm_gemini = ChatGoogleGenerativeAI(
 llm_openrouter = ChatOpenAI(
     api_key=openrouter_api_key,
     base_url="https://openrouter.ai/api/v1",
-    model="x-ai/grok-4.1-fast:free",
+    model="tngtech/tng-r1t-chimera:free",
 )
 
 #prompt1 = ChatPromptTemplate.from_template("Write me an essay about {topic} in 100 words.")
